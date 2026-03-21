@@ -17,6 +17,7 @@ target_compile_options(${PROJECT_NAME} PRIVATE
         -Wall
         -Wextra
         -ffreestanding
+        -mgeneral-regs-only
 )
 
 target_compile_definitions(${PROJECT_NAME} PUBLIC
