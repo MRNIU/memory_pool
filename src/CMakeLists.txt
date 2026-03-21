@@ -14,10 +14,16 @@ target_include_directories(${PROJECT_NAME} PUBLIC
 target_compile_options(${PROJECT_NAME} PRIVATE
         $<$<CONFIG:Release>:-O3;-Werror>
         $<$<CONFIG:Debug>:-O0;-g;-ggdb>
+        $<$<STREQUAL:${CMAKE_SYSTEM_PROCESSOR},aarch64>:
+        -mgeneral-regs-only
+        -mstrict-align
+        >
+        $<$<STREQUAL:${CMAKE_SYSTEM_PROCESSOR},riscv64>:
+        -mstrict-align
+        >
         -Wall
         -Wextra
         -ffreestanding
-        -mgeneral-regs-only
 )
 
 target_compile_definitions(${PROJECT_NAME} PUBLIC
